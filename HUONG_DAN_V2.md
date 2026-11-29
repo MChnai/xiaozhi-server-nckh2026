@@ -21,7 +21,7 @@ docker compose -f compose.nckh.yaml build api voice web
 if ($LASTEXITCODE -ne 0) { throw "Build thất bại" }
 docker compose -f compose.nckh.yaml up -d --wait --wait-timeout 300
 if ($LASTEXITCODE -ne 0) { throw "Dịch vụ chưa healthy" }
-python deploy/nckh/check_server.py --host 127.0.0.1
+python deploy/nckh/check_server.py --host 192.168.1.2
 ```
 
 Không chạy lại model-setup nếu đã có `models/phowhisper-small-ct2/model.bin`. Liquibase thêm changeset v2; migration v1 giữ nguyên checksum. Không đổi mật khẩu, khóa riêng hoặc prompt người dùng tự viết. Thêm ba plugin mới cho các trợ lý đang dùng `LLM_NCKH`; làm mới cache model khi API khởi động.

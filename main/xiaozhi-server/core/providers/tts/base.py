@@ -552,6 +552,10 @@ class TTSProviderBase(ABC):
             return end - 1
         return -1
 
+    # NCKH_ELEVENLABS_SEGMENTS_V1
+    def _clean_segment_text(self, text):
+        return textUtils.get_string_no_punctuation_or_emoji(text)
+
     def _get_segment_text(self) -> Optional[str]:
         # 合并当前全部文本并处理未分割部分
         full_text = "".join(self.tts_text_buff)
@@ -581,7 +585,7 @@ class TTSProviderBase(ABC):
             )
         if cut_pos != -1:
             segment_text_raw = current_text[: cut_pos + 1]
-            segment_text = textUtils.get_string_no_punctuation_or_emoji(
+            segment_text = self._clean_segment_text(
                 segment_text_raw
             )
             self.processed_chars += len(segment_text_raw)  # 更新已处理字符位置
@@ -639,7 +643,7 @@ class TTSProviderBase(ABC):
         full_text = "".join(self.tts_text_buff)
         remaining_text = full_text[self.processed_chars :]
         if remaining_text:
-            segment_text = textUtils.get_string_no_punctuation_or_emoji(remaining_text)
+            segment_text = self._clean_segment_text(remaining_text)
             if segment_text:
                 self.to_tts_stream(segment_text, opus_handler=opus_handler)
                 self.processed_chars += len(full_text)

@@ -14,7 +14,7 @@ Giải nén ZIP vào thư mục mới. Chỉ chạy lệnh khi thư mục hiện
 ## 2. Chạy bộ cài một lệnh
 
 ```powershell
-python deploy/nckh/install.py --host 10.10.66.210 --stop-previous
+python deploy/nckh/install.py --host 192.168.1.2 --stop-previous
 if ($LASTEXITCODE -ne 0) { throw "Cài đặt chưa hoàn tất; đọc lỗi cuối và thư mục diagnostics" }
 ```
 
@@ -30,7 +30,7 @@ Bộ cài làm lần lượt:
 Build và tải model lần đầu có thể mất nhiều phút. Bộ cài hiển thị bước hiện tại và thời gian đã qua. Mặc định mỗi build/model có giới hạn 2400 giây. Nếu mạng rất chậm, có thể tăng riêng:
 
 ```powershell
-python deploy/nckh/install.py --host 192.168.1.2 --stop-previous --build-timeout 3600 --model-timeout 3600
+python deploy/nckh/install.py --host 192.168.1.14 --stop-previous --build-timeout 3600 --model-timeout 3600
 ```
 
 Nếu bị gián đoạn, sửa nguyên nhân rồi chạy lại **cùng lệnh**, không xóa volume. Nếu image đã build xong, dùng `--skip-build` để bỏ qua bước build.

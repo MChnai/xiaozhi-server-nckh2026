@@ -26,3 +26,11 @@ databaseChangeLog:
             encoding: UTF-8
             path: nckh-v3-20261106.sql
             relativeToChangelogFile: true
+  - changeSet:
+      id: nckh-elevenlabs-20261111
+      author: nckh
+      changes:
+        - sqlFile:
+            encoding: UTF-8
+            path: nckh-elevenlabs-20261111.sql
+            relativeToChangelogFile: true

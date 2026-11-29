@@ -105,6 +105,9 @@ services:
       NCKH_PROFILE: nckh
       PHOWHISPER_MODEL_PATH: /model-store/phowhisper-small-ct2
       NCKH_VERSION: 3.0.0
+      ELEVENLABS_API_KEY: ${ELEVENLABS_API_KEY:-}
+      ELEVENLABS_VOICE_ID: ${ELEVENLABS_VOICE_ID:-}
+      ELEVENLABS_MODEL: ${ELEVENLABS_MODEL:-eleven_v4}
     volumes:
     - voice-data:/opt/xiaozhi-esp32-server/data
     - ./music:/opt/xiaozhi-esp32-server/music:ro

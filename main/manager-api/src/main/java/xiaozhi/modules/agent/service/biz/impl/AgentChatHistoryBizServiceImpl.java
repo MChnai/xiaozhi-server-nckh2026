@@ -1,4 +1,4 @@
-package xiaozhi.modules.agent.service.biz.impl;
+docker logs --since 10m --timestamps robot-ai-viet-v3-api-1docker logs --since 10m --timestamps robot-ai-viet-v3-api-1package xiaozhi.modules.agent.service.biz.impl;
 
 import java.util.Base64;
 import java.util.Date;
